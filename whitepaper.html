@@ -58,7 +58,7 @@ body.lang-en .t-en { display: inline; }
 
 .hero { background: var(--black); color: var(--white); padding: 68px 24px 72px; text-align: center; }
 .hero .tag {
-  display: inline-block; font-family: var(--font-en); font-size: 10px;
+  display: inline-block; font-family: var(--font-en); font-size: 11px;
   letter-spacing: 0.24em; text-transform: uppercase;
   border: 1.5px solid var(--lime); color: var(--lime);
   padding: 5px 14px; font-weight: 600; margin-bottom: 30px;
@@ -72,7 +72,7 @@ body.lang-en .t-en { display: inline; }
 .hero .st.b .n { color: var(--gold); }
 .hero .st.c .n { color: var(--red); }
 .hero .st .l { margin-top: 9px; font-size: 13px; letter-spacing: 0.08em; color: var(--grey-3); }
-.hero .st .e { font-family: var(--font-en); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A9A9A; margin-top: 3px; }
+.hero .st .e { font-family: var(--font-en); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A9A9A; margin-top: 3px; }
 
 .shell { max-width: 1180px; margin: 0 auto; padding: 56px 20px 40px; }
 .section { margin-bottom: 56px; }
@@ -99,7 +99,7 @@ body.lang-en .t-en { display: inline; }
 .legend-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--grey-1); align-items: center; }
 .legend-row .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .legend-row .ln { display: inline-block; width: 20px; height: 3px; margin-right: 5px; vertical-align: 3px; }
-.foot-note { margin-top: 14px; font-size: 11px; color: var(--grey-2); letter-spacing: 0.04em; line-height: 1.7; }
+.foot-note { margin-top: 14px; font-size: 12px; color: var(--grey-2); letter-spacing: 0.04em; line-height: 1.7; }
 
 /* chips (race) */
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
@@ -136,7 +136,7 @@ body.lang-en .t-en { display: inline; }
   box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-top: 56px;
 }
 .partner-logos .pl-label {
-  font-family: var(--font-en); font-size: 9px; letter-spacing: 0.25em;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.25em;
   text-transform: uppercase; color: var(--grey-2); margin-bottom: 18px;
 }
 .partner-logos img { max-width: 560px; width: 100%; height: auto; }
@@ -162,11 +162,16 @@ body.lang-en .t-en { display: inline; }
 .back-link:hover { color: var(--black); }
 @media (max-width: 600px) { .card { padding: 24px 18px; } }
 </style>
+<style id="ink-on-light">
+/* Text-safe colour steps for brand-coloured text on light backgrounds (tokens in assets/ui.css) */
+.partner-logos .pl-visit .pl-url { color: var(--lime-ink); }
+</style>
+<link rel="stylesheet" href="assets/ui.css">
 </head>
 <body>
 <style>
 </style>
-<div class="lang-toggle" id="langToggle"><span class="lt-opt" data-lang="zh">中</span><span class="lt-opt" data-lang="en">EN</span></div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Language"><button type="button" class="lt-opt" data-lang="zh" aria-pressed="true">中</button><button type="button" class="lt-opt" data-lang="en" aria-pressed="false">EN</button></div>
 
 <div class="hero">
   <div class="tag">Taiwan Mobility Atlas · Street Vision Whitepaper Data</div>
@@ -225,8 +230,8 @@ body.lang-en .t-en { display: inline; }
   <div class="card">
     <h3><span class="t-zh">不同力道，不同未來：2008–2050</span><span class="t-en">Different effort, different futures: 2008–2050</span></h3>
     <div class="sub">
-      <span class="t-zh">黑線是歷史（30日定義）；<b style="color:var(--lime-dk)">亮綠線是「積極改善」路徑</b>：2035死傷減半、2050死亡歸零；另外三個端點是悲觀/基準/樂觀情境的2050結果。切換「死亡/受傷」與情境，看選擇的代價。</span>
-      <span class="t-en">Black = history (30-day definition); <b style="color:var(--lime-dk)">lime = the active-improvement path</b> — halve by 2035, zero deaths by 2050. The three endpoints are the pessimistic / baseline / optimistic 2050 outcomes. Toggle metric and scenario to see what choices cost.</span>
+      <span class="t-zh">黑線是歷史（30日定義）；<b style="color:var(--lime-ink)">亮綠線是「積極改善」路徑</b>：2035死傷減半、2050死亡歸零；另外三個端點是悲觀/基準/樂觀情境的2050結果。切換「死亡/受傷」與情境，看選擇的代價。</span>
+      <span class="t-en">Black = history (30-day definition); <b style="color:var(--lime-ink)">lime = the active-improvement path</b> — halve by 2035, zero deaths by 2050. The three endpoints are the pessimistic / baseline / optimistic 2050 outcomes. Toggle metric and scenario to see what choices cost.</span>
     </div>
     <div class="sc-tabs">
       <button class="sc-tab metric active" data-metric="death"><span class="t-zh">死亡</span><span class="t-en">Deaths</span></button>
@@ -264,7 +269,7 @@ function setLang(l) {
   document.body.classList.toggle('lang-en', l === 'en');
   document.documentElement.lang = l === 'en' ? 'en' : 'zh-TW';
   try { localStorage.setItem('lang', l); } catch(e) {}
-  document.querySelectorAll('#langToggle .lt-opt').forEach(o => o.classList.toggle('active', o.dataset.lang === l));
+  document.querySelectorAll('#langToggle .lt-opt').forEach(o => { o.classList.toggle('active', o.dataset.lang === l); o.setAttribute('aria-pressed', o.dataset.lang === l ? 'true' : 'false'); });
   if (window.__rerender) window.__rerender();
 }
 document.addEventListener('DOMContentLoaded', () => {

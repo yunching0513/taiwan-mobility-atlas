@@ -61,7 +61,7 @@ body.lang-en .t-en { display: inline; }
 /* hero */
 .hero { background: var(--black); color: var(--white); padding: 68px 24px 76px; text-align: center; }
 .hero .tag {
-  display: inline-block; font-family: var(--font-en); font-size: 10px;
+  display: inline-block; font-family: var(--font-en); font-size: 11px;
   letter-spacing: 0.24em; text-transform: uppercase;
   border: 1.5px solid var(--lime); color: var(--lime);
   padding: 5px 14px; font-weight: 600; margin-bottom: 30px;
@@ -78,7 +78,7 @@ body.lang-en .t-en { display: inline; }
 .hero .rate.kr .rn { font-size: clamp(48px, 7.4vw, 80px); color: var(--gold); }
 .hero .rate.tw .rn { font-size: clamp(64px, 10vw, 116px); color: var(--red); }
 .hero .rate .rl { margin-top: 10px; font-size: 14px; letter-spacing: 0.1em; color: var(--grey-3); }
-.hero .rate .re { font-family: var(--font-en); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A9A9A; margin-top: 4px; }
+.hero .rate .re { font-family: var(--font-en); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A9A9A; margin-top: 4px; }
 .hero .sub {
   font-size: 15px; font-weight: 300; color: var(--grey-3);
   margin-top: 42px; line-height: 1.9; letter-spacing: 0.03em;
@@ -104,7 +104,7 @@ body.lang-en .t-en { display: inline; }
   background: var(--white); padding: 28px 26px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid var(--lime);
 }
-.find .f-l { font-family: var(--font-en); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-2); font-weight: 600; margin-bottom: 12px; }
+.find .f-l { font-family: var(--font-en); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-2); font-weight: 600; margin-bottom: 12px; }
 .find .f-n { font-family: var(--font-en); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
 .find .f-n small { font-size: 17px; font-weight: 500; color: var(--grey-1); }
 .find .f-t { font-size: 13.5px; line-height: 1.75; color: var(--grey-1); font-weight: 300; margin-top: 12px; letter-spacing: 0.02em; }
@@ -121,7 +121,7 @@ body.lang-en .t-en { display: inline; }
   padding: 9px 15px; font-family: var(--font-zh); font-size: 13px; font-weight: 500;
   letter-spacing: 0.04em; transition: all .12s;
 }
-.v-tab small { font-family: var(--font-en); font-size: 10px; color: var(--grey-2); letter-spacing: 0.1em; margin-right: 6px; font-weight: 600; }
+.v-tab small { font-family: var(--font-en); font-size: 11px; color: var(--grey-2); letter-spacing: 0.1em; margin-right: 6px; font-weight: 600; }
 .v-tab:hover { background: var(--white); border-color: var(--black); }
 .v-tab.active { background: var(--black); color: var(--white); border-color: var(--black); }
 .v-tab.active small { color: var(--lime); }
@@ -131,7 +131,7 @@ body.lang-en .t-en { display: inline; }
   transform-origin: top left;
 }
 .v-note {
-  margin-top: 14px; font-size: 11.5px; color: var(--grey-2);
+  margin-top: 14px; font-size: 12px; color: var(--grey-2);
   letter-spacing: 0.04em; line-height: 1.7;
 }
 
@@ -164,12 +164,12 @@ body.lang-en .t-en { display: inline; }
   display: flex; align-items: center; gap: 2px; margin-top: 12px; flex-wrap: wrap;
 }
 .ea-legend .lg-label {
-  font-family: var(--font-en); font-size: 9.5px; letter-spacing: 0.18em;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--grey-2); font-weight: 600; margin-right: 10px;
 }
 .ea-legend .lg-cell { display: flex; flex-direction: column; align-items: center; }
 .ea-legend .lg-swatch { width: 52px; height: 12px; }
-.ea-legend .lg-val { font-family: var(--font-en); font-size: 10px; color: var(--grey-2); margin-top: 3px; }
+.ea-legend .lg-val { font-family: var(--font-en); font-size: 11px; color: var(--grey-2); margin-top: 3px; }
 .ea-tt { font-family: var(--font-zh) !important; font-size: 13px !important; }
 .ea-tt b { font-family: var(--font-en); }
 
@@ -178,7 +178,7 @@ body.lang-en .t-en { display: inline; }
   box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-top: 56px;
 }
 .partner-logos .pl-label {
-  font-family: var(--font-en); font-size: 9px; letter-spacing: 0.25em;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.25em;
   text-transform: uppercase; color: var(--grey-2); margin-bottom: 18px;
 }
 .partner-logos img { max-width: 560px; width: 100%; height: auto; }
@@ -203,11 +203,20 @@ body.lang-en .t-en { display: inline; }
 }
 .back-link:hover { color: var(--black); }
 </style>
+<style id="ink-on-light">
+/* Text-safe colour steps for brand-coloured text on light backgrounds (tokens in assets/ui.css) */
+.partner-logos .pl-visit .pl-url { color: var(--lime-ink); }
+</style>
+<style id="page-fixes">
+/* Keep the highlighted phrase on one line */
+h1 .t-zh em { white-space: nowrap; }
+</style>
+<link rel="stylesheet" href="assets/ui.css">
 </head>
 <body>
 <style>
 </style>
-<div class="lang-toggle" id="langToggle"><span class="lt-opt" data-lang="zh">中</span><span class="lt-opt" data-lang="en">EN</span></div>
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Language"><button type="button" class="lt-opt" data-lang="zh" aria-pressed="true">中</button><button type="button" class="lt-opt" data-lang="en" aria-pressed="false">EN</button></div>
 
 <div class="hero">
   <div class="tag">Taiwan Mobility Atlas · International Comparison</div>
@@ -332,8 +341,8 @@ body.lang-en .t-en { display: inline; }
       Compiled by Yun-Ching Wu · TCAN × Vision Zero Taiwan.
     </span>
     <div class="m-warn">
-      <span class="t-zh">⚠ <b>定義差異提醒</b>：本頁兩種指標並用：hero與六圖採「每十萬人<b>死亡</b>率」（30日內死亡定義）；面量圖採「每千人<b>死傷</b>率」（死亡+受傷，台灣為2025年、日韓為最近可得年度，出自街道願景白皮書資料庫）。兩者皆與Atlas其他章節的A1（24小時內死亡）不可直接互比。</span>
-      <span class="t-en">⚠ <b>Definition note</b>: two metrics coexist on this page — the hero and six figures use <b>deaths</b> per 100k (30-day definition); the choropleth uses <b>casualties</b> (deaths + injuries) per 1k (TW 2025; JP/KR latest available, from the Street Vision whitepaper database). Neither is directly comparable to the Atlas's 24-hour A1 counts.</span>
+      <span class="t-zh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v5M12 17.4v.2"/></svg> <b>定義差異提醒</b>：本頁兩種指標並用：hero與六圖採「每十萬人<b>死亡</b>率」（30日內死亡定義）；面量圖採「每千人<b>死傷</b>率」（死亡+受傷，台灣為2025年、日韓為最近可得年度，出自街道願景白皮書資料庫）。兩者皆與Atlas其他章節的A1（24小時內死亡）不可直接互比。</span>
+      <span class="t-en"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v5M12 17.4v.2"/></svg> <b>Definition note</b>: two metrics coexist on this page — the hero and six figures use <b>deaths</b> per 100k (30-day definition); the choropleth uses <b>casualties</b> (deaths + injuries) per 1k (TW 2025; JP/KR latest available, from the Street Vision whitepaper database). Neither is directly comparable to the Atlas's 24-hour A1 counts.</span>
     </div>
   </div>
 </div>
@@ -358,7 +367,7 @@ function setLang(l) {
   document.body.classList.toggle('lang-en', l === 'en');
   document.documentElement.lang = l === 'en' ? 'en' : 'zh-TW';
   try { localStorage.setItem('lang', l); } catch(e) {}
-  document.querySelectorAll('#langToggle .lt-opt').forEach(o => o.classList.toggle('active', o.dataset.lang === l));
+  document.querySelectorAll('#langToggle .lt-opt').forEach(o => { o.classList.toggle('active', o.dataset.lang === l); o.setAttribute('aria-pressed', o.dataset.lang === l ? 'true' : 'false'); });
   updateFrame();
 }
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,61 @@
+/* Taiwan Mobility Atlas · shared UI layer
+   Loaded after each page's own <style>. Holds the tokens and rules that
+   every page shares: text-safe colours, tap-target sizes, the language
+   toggle, the back link, heading wrapping and the phone petition bar. */
+
+:root {
+  /* Text-safe darker steps of the brand colours: ≥4.5:1 on white, grey-4 and cream.
+     Use these for TEXT on light backgrounds; keep --lime/--red/--blue/--gold for
+     fills, borders and for text on black. */
+  --lime-ink: #687000;
+  --red-ink: #C73E2D;
+  --blue-ink: #2E6CB0;
+  --gold-ink: #8A6100;
+  --tap: 44px;
+}
+
+/* Headings: avoid one-character orphans in CJK titles */
+h1, h2, h3 { text-wrap: balance; }
+
+/* Language toggle: sits at the top of the page, does not follow the scroll */
+.lang-toggle { position: absolute; }
+.lang-toggle .lt-opt {
+  -webkit-appearance: none; appearance: none; border: 0; font: inherit;
+  letter-spacing: 0.08em; cursor: pointer;
+  min-width: var(--tap); min-height: var(--tap);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+button.lt-opt { background: transparent; }
+.lt-opt:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Back link: one look, full-height tap target */
+.back-link { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* Tap targets */
+button:not(.leaflet-container button), select, summary { min-height: var(--tap); }
+.cat-pill, .pt-pill, .fp-close { min-width: var(--tap); }
+:where(a, button, select, summary, input):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Inline line icons (replace emoji) */
+.ico { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.16em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Petition prompt: a slim bar at the bottom on phones, so it never covers content */
+@media (max-width: 600px) {
+  .fp-wrap {
+    left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--white); border-top: 2px solid var(--black);
+  }
+  .fp-wrap[hidden] { display: none; }
+  .fp-wrap .fp-mascot { display: none; }
+  .fp-wrap .float-petition { flex: 1; text-align: center; box-shadow: none; padding: 11px 14px; font-size: 13px; }
+  .fp-wrap .float-petition:hover { transform: none; box-shadow: none; }
+  .fp-wrap .fp-close { position: static; flex: none; box-shadow: none; width: var(--tap); height: var(--tap); }
+  body:has(.fp-wrap:not([hidden])) { padding-bottom: 72px; }
+}
+
+/* Smaller links and sliders still get a 44px hit area */
+.pl-visit { min-height: var(--tap); }
+.dseg-sv { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 4px; }
+input[type="range"] { box-sizing: content-box; padding: 19px 0; background-clip: content-box; }

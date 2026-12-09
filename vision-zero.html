@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <title>Vision Zero軌跡 · 22縣市 · 2024 → 2050</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100;300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -57,12 +58,12 @@ body {
   letter-spacing:0.22em; text-transform:uppercase; color:var(--grey-2);
   font-weight:500; margin-bottom:1.2mm;
 }
-.ph h1 {
+.ph :is(h1, h2) {
   font-weight:700; font-size:18pt; line-height:1.15; letter-spacing:0.03em;
   margin-bottom: 1.5mm;
 }
-.ph h1 b { color: var(--red); }
-.ph h1.a2-h b { color: var(--blue); }
+.ph :is(h1, h2) b { color: var(--red); }
+.ph .a2-h b { color: var(--blue); }
 .ph .deck {
   font-size:8.5pt; font-weight:300; color:var(--grey-1);
   line-height:1.55; max-width:140mm; letter-spacing:0.02em;
@@ -173,9 +174,44 @@ body {
   padding: 0.5mm 2mm; font-weight: 700;
 }
 </style>
+<style id="page-fixes">
+/* On-screen reading (print layout is untouched) */
+.back-link { margin: 12px 0 0 16px; font-family: var(--font-en); font-size: 12px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--grey-1); text-decoration: none; }
+.cell.is-onTrack .cell-status { color: var(--lime-ink); }
+.cell.a1 .cell-stat { color: var(--red-ink); }
+.cell.a2 .cell-stat { color: var(--blue-ink); }
+@media screen and (max-width: 860px) {
+  body { background: var(--grey-4); }
+  .toolbar { position: static; display: block; margin: 8px 12px 0 auto; }
+  .page { width: auto; height: auto; margin: 12px; padding: 20px 16px; overflow: visible; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .ph { grid-template-columns: 1fr; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; }
+  .ph .ph-tag { font-size: 11px; }
+  .ph :is(h1, h2) { font-size: 22px; }
+  .ph .deck { font-size: 14px; max-width: none; }
+  .ph .ph-stat { text-align: left; }
+  .ph .ph-stat .l, .ph .ph-stat .u { font-size: 11px; }
+  .ph .ph-stat .n { font-size: 24px; }
+  .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; gap: 8px; }
+  .cell { padding: 10px; overflow: visible; }
+  .cell.is-meta, .cell.is-legend { grid-column: 1 / -1; padding: 14px; }
+  .cell-name, .cell.is-meta .cell-name, .cell.is-national .cell-name { font-size: 15px; }
+  .cell-stat { font-size: 16px; }
+  .cell-status { font-size: 11px; letter-spacing: 0.08em; }
+  .cell-svg { min-height: 96px; }
+  .cell-foot { font-size: 11px; }
+  .cell-foot b { font-size: 12px; }
+  .legend-body { font-size: 13px; }
+  .legend-body h5, .legend-row { font-size: 11px; }
+  .pf { font-size: 11px; flex-wrap: wrap; gap: 6px; letter-spacing: 0.08em; }
+}
+@media screen and (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/ui.css">
 </head>
 <body>
 
+<a class="back-link no-print" href="index.html">← Taiwan Mobility Atlas</a>
 <button class="toolbar no-print" onclick="window.print()">PRINT / SAVE AS PDF</button>
 
 <!-- ════════════════════════════════════════════════════════════ -->
@@ -214,7 +250,7 @@ body {
   <div class="ph">
     <div>
       <div class="ph-tag">Vision Zero Trajectory · A2 Casualty Events</div>
-      <h1 class="a2-h">22縣市<b>A2事件</b>軌跡：2024 → 2050</h1>
+      <h2 class="a2-h">22縣市<b>A2事件</b>軌跡：2024 → 2050</h2>
       <div class="deck">
         每縣市以<strong>2024年實績為基準</strong>，計算達成「2035減半、2050降至10%」目標所需的線性軌跡。
         藍實線 = 2016–2025歷史；亮綠虛線 = 目標軌跡。

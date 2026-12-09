@@ -52,7 +52,7 @@ a { color: inherit; }
   padding: 56px 24px 72px; text-align: center;
 }
 .hero .tag {
-  display: inline-block; font-family: var(--font-en); font-size: 10px;
+  display: inline-block; font-family: var(--font-en); font-size: 11px;
   letter-spacing: 0.24em; text-transform: uppercase;
   border: 1.5px solid var(--lime); color: var(--lime);
   padding: 5px 12px; font-weight: 600; margin-bottom: 28px;
@@ -64,7 +64,7 @@ a { color: inherit; }
   margin-top: 14px; line-height: 1.7; letter-spacing: 0.03em;
 }
 .hero .en {
-  font-family: var(--font-en); font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.2em;
   text-transform: uppercase; color: #9A9A9A; margin-top: 6px;
 }
 
@@ -112,7 +112,7 @@ a { color: inherit; }
   box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 18px;
 }
 .card h3 {
-  font-family: var(--font-en); font-size: 10px; letter-spacing: 0.22em;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--grey-2); font-weight: 600; margin-bottom: 14px;
 }
 .r-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
@@ -137,7 +137,7 @@ a { color: inherit; }
 .rank-item .ri-bar { background: var(--grey-4); height: 8px; position: relative; }
 .rank-item .ri-fill { height: 100%; background: var(--red); }
 .rank-item.rate .ri-fill { background: var(--gold); }
-.rank-item .ri-note { font-size: 11px; color: var(--grey-2); margin-top: 5px; letter-spacing: 0.04em; }
+.rank-item .ri-note { font-size: 12px; color: var(--grey-2); margin-top: 5px; letter-spacing: 0.04em; }
 
 .danger-tag {
   display: inline-block; margin-top: 16px;
@@ -159,7 +159,7 @@ a { color: inherit; }
 /* sparkline */
 .spark-wrap { margin-top: 6px; }
 .spark-wrap svg { width: 100%; height: 110px; display: block; }
-.spark-cap { display: flex; justify-content: space-between; font-family: var(--font-en); font-size: 10px; color: var(--grey-2); letter-spacing: 0.1em; margin-top: 4px; }
+.spark-cap { display: flex; justify-content: space-between; font-family: var(--font-en); font-size: 11px; color: var(--grey-2); letter-spacing: 0.1em; margin-top: 4px; }
 
 /* hotspots */
 .hs-row {
@@ -171,11 +171,11 @@ a { color: inherit; }
 .hs-row.top1 .hs-rank { color: var(--red); }
 .hs-info { flex: 1; min-width: 0; }
 .hs-loc { font-size: 14px; font-weight: 500; letter-spacing: 0.03em; line-height: 1.45; word-break: break-all; }
-.hs-meta { font-family: var(--font-en); font-size: 10.5px; color: var(--grey-2); letter-spacing: 0.08em; margin-top: 3px; }
+.hs-meta { font-family: var(--font-en); font-size: 11px; color: var(--grey-2); letter-spacing: 0.08em; margin-top: 3px; }
 .hs-deaths { font-family: var(--font-en); font-size: 22px; font-weight: 700; color: var(--red); white-space: nowrap; flex-shrink: 0; }
-.hs-deaths small { font-size: 10px; color: var(--grey-2); font-weight: 400; display: block; text-align: right; }
+.hs-deaths small { font-size: 11px; color: var(--grey-2); font-weight: 400; display: block; text-align: right; }
 .hs-seg {
-  font-family: var(--font-en); font-size: 8.5px; letter-spacing: 0.12em;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.12em;
   color: var(--gold); text-transform: uppercase; margin-left: 8px;
 }
 
@@ -190,12 +190,12 @@ a { color: inherit; }
 .cta-a.map:hover { background: var(--grey-1); }
 .cta-a.sign { background: var(--lime); color: var(--black); border: 1.5px solid var(--black); box-shadow: 3px 3px 0 var(--black); }
 .cta-a.sign:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--black); }
-.cta-a small { display: block; font-family: var(--font-en); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin-top: 4px; opacity: 0.75; }
+.cta-a small { display: block; font-family: var(--font-en); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin-top: 4px; opacity: 0.75; }
 
 /* footer */
 .foot {
   max-width: 720px; margin: 30px auto 0; padding: 26px 20px 60px;
-  font-size: 11px; color: var(--grey-2); line-height: 1.8; letter-spacing: 0.04em;
+  font-size: 12px; color: var(--grey-2); line-height: 1.8; letter-spacing: 0.04em;
 }
 .foot a { color: var(--grey-1); }
 .back-link {
@@ -205,6 +205,7 @@ a { color: inherit; }
 }
 .back-link:hover { color: var(--black); }
 </style>
+<link rel="stylesheet" href="assets/ui.css">
 </head>
 <body>
 <style>
@@ -220,7 +221,7 @@ a { color: inherit; }
 <div class="search-wrap">
   <div class="search-box">
     <input id="q" type="text" role="combobox" placeholder="輸入鄉鎮市區，例：中壢、斗六、恆春…" autocomplete="off" aria-label="搜尋鄉鎮市區" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
-    <button class="geo-btn" id="geoBtn">📍 用我的位置</button>
+    <button class="geo-btn" id="geoBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> 用我的位置</button>
   </div>
   <div class="suggest" id="suggest" role="listbox" aria-label="符合的鄉鎮市區"></div>
   <div class="geo-status" id="geoStatus"></div>
@@ -445,7 +446,7 @@ function select(key) {
   // danger tag by rate percentile (fall back to abs)
   const r = p.rr != null ? p.rr / NR : p.ra / N;
   const tag = $('rTag');
-  if (r <= 0.25) tag.innerHTML = '<span class="danger-tag hi">⚠ 高風險區 — 前 25%</span>';
+  if (r <= 0.25) tag.innerHTML = '<span class="danger-tag hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v5M12 17.4v.2"/></svg> 高風險區 — 前 25%</span>';
   else if (r <= 0.5) tag.innerHTML = '<span class="danger-tag mid">注意 — 風險高於中位數</span>';
   else tag.innerHTML = '<span class="danger-tag lo">相對安全 — 後 50%,但任何死亡都不可接受</span>';
 

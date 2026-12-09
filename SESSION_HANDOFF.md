@@ -60,3 +60,13 @@
 - **CARTO底圖**：自2026-09-25起圖磚必須帶`?key=`。四個地圖頁（index、city、international、sidewalk）改由`data/carto_key.js`的`cartoTiles(style)`產生圖磚網址。`window.CARTO_KEY`目前留空，自動退回OpenStreetMap標準圖磚；填入金鑰後即恢復CARTO樣式。金鑰到carto.com/basemaps/apikey申請，並在Basemaps dashboard限制host為yunching0513.github.io、visionzerotaiwan.github.io、localhost。
 - **Google Maps金鑰**（`data/gmaps_key.js`）：要讓VZT網域可用，需在Google Cloud Console的Credentials把`https://visionzerotaiwan.github.io/*`加入Website restrictions。程式不需改。
 - **同步VZT repo**：`Visionzerotaiwan/taiwan-mobility-atlas`與本repo已分岔（VZT另有合併紀錄），需以合併方式同步（GitHub「Sync fork」或另開session處理）。
+
+## UI/UX修訂（2026-12-10）
+全站11頁依ui-review的14項發現修訂，三種寬度（375/768/1440）重新渲染驗證：橫向溢出0、JS錯誤0、小於44px的點擊目標0、非列印頁小於11px的文字0（city.html剩16處由JS產生的熱力圖格內字）。
+- **共用樣式層`assets/ui.css`**（各頁在`</head>`前載入，晚於頁內`<style>`）：文字安全色token（`--lime-ink`#687000、`--red-ink`#C73E2D、`--blue-ink`#2E6CB0、`--gold-ink`#8A6100，白底對比皆≥4.5:1）、44px點擊目標、語言切換（改為不隨捲動固定）、返回連結、標題`text-wrap: balance`、手機版連署列（貼底細條）、`.ico`線條圖示。
+- **用色規則**：亮底上的品牌色「文字」一律用`-ink`色；`--lime`、`--red`等原色只用在色塊、邊框與黑底上的字。各頁`<style id="ink-on-light">`是依此規則產生的覆寫。
+- **字級下限**：11px（英文小標）、12px（中文內文與註解）。新增樣式請勿低於此。
+- **各頁`<style id="page-fixes">`**：該頁專屬的版面修正（city手機單欄與縣市選單、moto手機頁首、首頁手冊列、vision-zero螢幕閱讀版等）。
+- **首頁第一屏**：合作單位區塊移到頁尾，手冊橫幅縮成一行。
+- 語言切換全站改`<button>`加`aria-pressed`；emoji圖示改inline SVG；`sw.js`快取版本升至v5。
+- 未處理：climate.html的大型裝飾章節數字（96px萊姆色）與分隔點「·」屬裝飾，未加深；SVG圖表內的文字大小未動；三個`print-*`頁未審。
