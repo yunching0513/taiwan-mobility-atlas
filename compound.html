@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轉型的複利 · The Compound Effect of Transition · Taiwan Mobility Atlas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FBF7EC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="還路於民">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="台灣街道願景計畫 Taiwan Street Vision Project">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://yunching0513.github.io/taiwan-mobility-atlas/compound.html">
+  <meta property="og:title" content="轉型的複利｜台灣街道願景計畫">
+  <meta property="og:description" content="每個月一天，把街道借給人。明年兩天，後年三天。二十五年後，我們可以擁有一座不一樣的城市。">
+  <meta name="description" content="每個月一天，把街道借給人。明年兩天，後年三天。二十五年後，我們可以擁有一座不一樣的城市。">
+  <link rel="canonical" href="https://yunching0513.github.io/taiwan-mobility-atlas/compound.html">
+  <meta property="og:image" content="https://yunching0513.github.io/taiwan-mobility-atlas/assets/compound/street-2050.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="2050年台灣街道的想像：AI生成示意圖">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="轉型的複利｜台灣街道願景計畫">
+  <meta name="twitter:description" content="每個月一天，把街道借給人。明年兩天，後年三天。二十五年後，我們可以擁有一座不一樣的城市。">
+  <meta name="twitter:image" content="https://yunching0513.github.io/taiwan-mobility-atlas/assets/compound/street-2050.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100;300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+body { animation: pageFadeIn 0.45s ease-out; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:#1A1A1A; --grey-1:#4A4A4A; --grey-2:#6B6B6B; --grey-3:#D0D0D0; --grey-4:#F2F2F2; --white:#FFF;
+  --lime:#C8D400; --lime-dk:#A8B200; --lime-lt:#E8F000;
+  --red:#D94F3D; --gold:#E8A825; --blue:#3A7CC3;
+  --cream:#FBF7EC; --sand:#EFE6D0; --leaf:#5E8C3A; --dawn:#F6D9A8;
+  --font-zh:'Noto Sans TC',sans-serif;
+  --font-en:'Space Grotesk',sans-serif;
+}
+body { font-family: var(--font-zh); background: var(--cream); color: var(--black); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.t-en { display: none; }
+body.lang-en .t-zh { display: none; }
+body.lang-en .t-en { display: inline; }
+.lang-toggle {
+  position: absolute; top: 14px; right: 14px; z-index: 1600;
+  display: flex; background: var(--white); border: 1px solid var(--grey-3);
+  font-family: var(--font-en); font-size: 12px; font-weight: 600;
+}
+.lang-toggle .lt-opt { padding: 6px 12px; cursor: pointer; letter-spacing: 0.08em; color: var(--grey-2); }
+.lang-toggle .lt-opt.active { background: var(--black); color: var(--white); }
+
+/* hero */
+.hero {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 88px 24px 76px;
+  background: linear-gradient(180deg, #FDEFD2 0%, var(--cream) 62%);
+}
+.hero::before {
+  content: ''; position: absolute; left: 50%; bottom: -260px; width: 620px; height: 620px;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,168,37,0.34) 0%, rgba(232,168,37,0.12) 42%, rgba(232,168,37,0) 70%);
+  pointer-events: none;
+}
+.hero > * { position: relative; }
+.hero .tag {
+  display: inline-block; font-family: var(--font-en); font-size: 10px;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  border: 1.5px solid var(--black); color: var(--black);
+  padding: 5px 14px; font-weight: 600; margin-bottom: 28px;
+}
+.hero h1 { font-size: clamp(44px, 9vw, 92px); font-weight: 900; letter-spacing: 0.08em; line-height: 1.15; }
+.hero h1 .u { background: linear-gradient(transparent 68%, var(--lime) 68%); padding: 0 0.08em; }
+.hero .h-en { font-family: var(--font-en); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey-2); margin-top: 14px; }
+body.lang-en .hero h1 { font-family: var(--font-en); letter-spacing: 0; font-weight: 700; font-size: clamp(34px, 6.4vw, 68px); }
+.hero .lead {
+  max-width: 660px; margin: 30px auto 0; font-size: clamp(17px, 2.4vw, 21px);
+  font-weight: 400; line-height: 2; letter-spacing: 0.05em; color: var(--grey-1);
+}
+.hero .lead b { color: var(--black); font-weight: 700; }
+.hero .steps { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 40px auto 0; height: 74px; max-width: 520px; }
+.hero .steps i { flex: 1; background: var(--lime); display: block; min-width: 4px; opacity: 0.9; }
+.hero .steps-cap { font-family: var(--font-en); font-size: 10.5px; letter-spacing: 0.18em; color: var(--grey-2); margin-top: 10px; display: flex; justify-content: space-between; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+.section { margin-top: 64px; }
+.section-label {
+  display: flex; align-items: center; gap: 16px;
+  font-family: var(--font-en); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-2);
+  margin-bottom: 24px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--grey-3); }
+.back-link {
+  display: inline-block; margin: 18px 0 0 20px;
+  font-family: var(--font-en); font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--grey-2); text-decoration: none; position: relative; z-index: 3;
+}
+.back-link:hover { color: var(--black); }
+
+/* letter */
+.letter { background: var(--white); padding: 52px 56px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 5px solid var(--lime); }
+.letter h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; letter-spacing: 0.06em; line-height: 1.5; margin-bottom: 26px; }
+.letter p { font-size: 17px; font-weight: 300; line-height: 2.1; letter-spacing: 0.04em; color: var(--grey-1); max-width: 760px; margin-bottom: 1.2em; }
+.letter p strong { color: var(--black); font-weight: 700; }
+.letter p em { font-style: normal; background: linear-gradient(transparent 62%, var(--lime-lt) 62%); font-weight: 500; color: var(--black); }
+.letter .beat { font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--black); line-height: 1.9; letter-spacing: 0.08em; margin: 1.4em 0; }
+.letter .sign { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--grey-3); font-size: 17px; font-weight: 700; color: var(--black); line-height: 1.9; letter-spacing: 0.05em; max-width: 760px; }
+body.lang-en .letter p, body.lang-en .letter .sign { letter-spacing: 0; line-height: 1.8; }
+body.lang-en .letter .beat { letter-spacing: 0; }
+
+/* simulator */
+.sim { background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.sim-head { padding: 40px 40px 8px; }
+.sim-head h2 { font-size: clamp(22px, 3.2vw, 30px); font-weight: 900; letter-spacing: 0.06em; line-height: 1.5; }
+.sim-head p { font-size: 15px; font-weight: 300; color: var(--grey-1); line-height: 1.9; letter-spacing: 0.04em; margin-top: 8px; max-width: 720px; }
+.ctrl {
+  position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  padding: 16px 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--grey-4);
+}
+.ctrl .yr { font-family: var(--font-en); font-size: 52px; font-weight: 700; line-height: 1; min-width: 136px; letter-spacing: -0.01em; }
+.ctrl .dy { font-size: 14px; color: var(--grey-1); letter-spacing: 0.04em; min-width: 150px; }
+.ctrl .dy b { font-family: var(--font-en); font-size: 22px; color: var(--black); padding: 0 2px; }
+.slider { flex: 1; min-width: 200px; -webkit-appearance: none; appearance: none; height: 6px; background: var(--grey-3); outline: none; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; background: var(--lime); border: 3px solid var(--black); cursor: pointer; border-radius: 50%; }
+.slider::-moz-range-thumb { width: 28px; height: 28px; background: var(--lime); border: 3px solid var(--black); cursor: pointer; border-radius: 50%; }
+.slider:focus-visible { outline: 2px solid var(--black); outline-offset: 6px; }
+.play { -webkit-appearance: none; appearance: none; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--black); background: var(--lime); color: var(--black); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.play:hover { background: var(--lime-dk); }
+.play.playing { background: var(--black); color: var(--lime); }
+.play svg { width: 20px; height: 20px; display: block; }
+
+.scene { position: relative; aspect-ratio: 1376 / 768; background: var(--sand); overflow: hidden; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
+.scene img.on { opacity: 1; }
+.scene .badge {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2; background: rgba(26,26,26,0.82); color: #fff;
+  font-size: 11.5px; letter-spacing: 0.06em; padding: 6px 10px; line-height: 1.5;
+}
+.scene .stamp {
+  position: absolute; right: 14px; top: 14px; z-index: 2; background: var(--lime); color: var(--black);
+  font-family: var(--font-en); font-weight: 700; font-size: 15px; padding: 6px 12px; letter-spacing: 0.04em;
+}
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stages button {
+  -webkit-appearance: none; appearance: none; border: 0; border-top: 4px solid var(--grey-3); background: var(--white);
+  padding: 14px 12px 16px; text-align: left; cursor: pointer; font-family: inherit; color: var(--grey-2);
+}
+.stages button + button { border-left: 1px solid var(--grey-4); }
+.stages button .sy { font-family: var(--font-en); font-weight: 700; font-size: 18px; color: inherit; display: block; }
+.stages button .sd { font-size: 12px; letter-spacing: 0.04em; display: block; margin-top: 2px; }
+.stages button.on { border-top-color: var(--lime); color: var(--black); background: var(--cream); }
+.stages button:hover { color: var(--black); }
+.cap { padding: 20px 40px 6px; font-size: 16px; line-height: 1.95; letter-spacing: 0.04em; color: var(--black); font-weight: 500; min-height: 4.2em; }
+.note { padding: 0 40px 26px; font-size: 12px; color: var(--grey-2); line-height: 1.8; letter-spacing: 0.03em; font-weight: 300; }
+
+.panel { padding: 30px 40px 36px; border-top: 1px solid var(--grey-4); }
+.panel h3 { font-size: 17px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 4px; }
+.panel .sub { font-size: 13px; font-weight: 300; color: var(--grey-2); letter-spacing: 0.03em; line-height: 1.8; margin-bottom: 18px; }
+.two { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start; }
+.cal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 300px; }
+.cal i { display: block; aspect-ratio: 1; background: var(--grey-4); transition: background 0.35s ease, transform 0.35s ease; font-style: normal; }
+.cal i.g { background: var(--lime); }
+.cal i.new { transform: scale(1.12); background: var(--lime-lt); }
+.cal-cap { font-size: 13px; color: var(--grey-1); margin-top: 12px; letter-spacing: 0.04em; line-height: 1.8; }
+.cal-cap b { font-family: var(--font-en); font-size: 17px; color: var(--black); }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 150px; }
+.bars i { flex: 1; background: var(--grey-3); display: block; min-width: 3px; transition: background 0.3s ease; }
+.bars i.on { background: var(--lime); }
+.bars i.cur { background: var(--black); }
+.bars-ax { display: flex; justify-content: space-between; font-family: var(--font-en); font-size: 10.5px; letter-spacing: 0.1em; color: var(--grey-2); margin-top: 8px; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.card { background: var(--cream); padding: 20px 18px 18px; border-top: 4px solid var(--lime); }
+.card.c2 { border-top-color: var(--leaf); }
+.card.c3 { border-top-color: var(--gold); }
+.card.c4 { border-top-color: var(--blue); }
+.card .l { font-family: var(--font-en); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-2); font-weight: 600; }
+.card .zh { font-size: 13px; font-weight: 700; margin: 3px 0 10px; letter-spacing: 0.04em; }
+.card .n { font-family: var(--font-en); font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.card .n small { font-size: 15px; font-weight: 600; margin-left: 3px; }
+.card .d { font-size: 12px; color: var(--grey-1); line-height: 1.7; margin-top: 8px; letter-spacing: 0.03em; font-weight: 300; }
+.card .d b { color: var(--black); font-weight: 700; }
+
+.xsec-wrap { overflow-x: auto; }
+.xsec { width: 100%; min-width: 640px; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 12px; color: var(--grey-1); letter-spacing: 0.03em; }
+.legend > span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+/* ladders & actions */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { background: var(--white); padding: 30px 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 4px solid var(--lime); }
+.tile .k { font-family: var(--font-en); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey-2); font-weight: 600; }
+.tile h3 { font-size: 19px; font-weight: 900; letter-spacing: 0.05em; margin: 8px 0 10px; line-height: 1.5; }
+.tile p { font-size: 14.5px; font-weight: 300; line-height: 1.95; color: var(--grey-1); letter-spacing: 0.03em; }
+.intro { font-size: 17px; font-weight: 300; line-height: 2; letter-spacing: 0.04em; color: var(--grey-1); max-width: 760px; margin-bottom: 26px; }
+.intro strong { color: var(--black); font-weight: 700; }
+.ladder { margin-top: 18px; background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: grid; grid-template-columns: repeat(4, 1fr); }
+.rung { padding: 24px 22px 26px; border-left: 1px solid var(--grey-4); position: relative; }
+.rung:first-child { border-left: 0; }
+.rung .bar { height: 6px; background: var(--lime); margin-bottom: 16px; transform-origin: left; }
+.rung .y { font-family: var(--font-en); font-size: 12px; letter-spacing: 0.14em; color: var(--grey-2); font-weight: 600; }
+.rung .dd { font-family: var(--font-en); font-size: 34px; font-weight: 700; line-height: 1.1; margin: 4px 0 6px; }
+.rung .dd small { font-family: var(--font-zh); font-size: 13px; font-weight: 500; margin-left: 4px; letter-spacing: 0.04em; }
+.rung h4 { font-size: 15px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 6px; }
+.rung p { font-size: 13px; font-weight: 300; line-height: 1.85; color: var(--grey-1); letter-spacing: 0.03em; }
+
+.closing { margin-top: 64px; background: var(--black); color: var(--white); padding: 60px 40px; text-align: center; }
+.closing h2 { font-size: clamp(22px, 3.6vw, 34px); font-weight: 900; letter-spacing: 0.08em; line-height: 1.7; }
+.closing h2 .u { color: var(--lime); }
+.closing p { font-size: 15px; font-weight: 300; line-height: 2; letter-spacing: 0.05em; color: #CFCFCF; max-width: 620px; margin: 18px auto 0; }
+.closing .links { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.closing .links a { text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; padding: 12px 22px; border: 2px solid var(--lime); color: var(--lime); }
+.closing .links a.solid { background: var(--lime); color: var(--black); }
+.closing .links a:hover { background: var(--lime-lt); color: var(--black); border-color: var(--lime-lt); }
+
+details.assume { margin-top: 24px; background: var(--white); padding: 22px 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 13px; font-weight: 300; line-height: 1.95; color: var(--grey-1); letter-spacing: 0.03em; }
+details.assume summary { cursor: pointer; font-weight: 700; color: var(--black); font-size: 14px; }
+details.assume b { color: var(--black); font-weight: 700; }
+.foot { text-align: center; font-family: var(--font-en); font-size: 11px; letter-spacing: 0.12em; color: var(--grey-2); padding: 40px 20px 50px; line-height: 2; }
+
+@media (max-width: 860px) {
+  .letter { padding: 36px 26px; }
+  .sim-head { padding: 30px 22px 6px; }
+  .ctrl { padding: 12px 22px; gap: 12px; }
+  .ctrl .yr { font-size: 38px; min-width: 96px; }
+  .ctrl .dy { min-width: 0; font-size: 13px; }
+  .ctrl .slider { order: 5; flex-basis: 100%; }
+  .play { width: 42px; height: 42px; margin-left: auto; }
+  .cap, .note, .panel { padding-left: 22px; padding-right: 22px; }
+  .two { grid-template-columns: 1fr; gap: 26px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid3 { grid-template-columns: 1fr; }
+  .ladder { grid-template-columns: repeat(2, 1fr); }
+  .rung:nth-child(3) { border-left: 0; }
+  .rung:nth-child(n+3) { border-top: 1px solid var(--grey-4); }
+  .stages button { padding: 10px 8px 12px; }
+  .stages button .sd { font-size: 11px; }
+  .closing { padding: 46px 24px; }
+  .scene .badge { font-size: 10.5px; left: 8px; bottom: 8px; }
+}
+@media (max-width: 420px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card .n { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  .scene img, .cal i, .bars i { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="lang-toggle" id="langToggle"><span class="lt-opt" data-lang="zh">中</span><span class="lt-opt" data-lang="en">EN</span></div>
+<a class="back-link" href="index.html">← Taiwan Mobility Atlas</a>
+
+<header class="hero">
+  <div class="tag">The Compound Effect of Transition</div>
+  <h1><span class="t-zh">轉型的<span class="u">複利</span></span><span class="t-en">The <span class="u">Compound</span> Effect of Transition</span></h1>
+  <div class="h-en"><span class="t-zh">2026 → 2050 · 從私人機動運具到綠色運輸</span><span class="t-en">2026 → 2050 · from private motor vehicles to green transport</span></div>
+  <p class="lead">
+    <span class="t-zh">每個月一天，把街道借給人。<br>明年兩天，後年三天。<br><b>二十五年後，我們可以擁有一座不一樣的城市。</b></span>
+    <span class="t-en">One day a month, lend the street to people.<br>Two days next year, three the year after.<br><b>In twenty-five years, we could live in a different city.</b></span>
+  </p>
+  <div class="steps" id="heroSteps" aria-hidden="true"></div>
+  <div class="steps-cap" aria-hidden="true"><span>2026</span><span>2050</span></div>
+</header>
+
+<div class="shell">
+
+<!-- 01 — Invitation -->
+<section class="section">
+  <div class="section-label"><span class="t-zh">01 — An Invitation 一封給城市的邀請</span><span class="t-en">01 — An Invitation</span></div>
+  <div class="letter">
+    <h2><span class="t-zh">改變一座城市，可以從一個月裡的一天開始</span><span class="t-en">A city can begin to change with one day a month</span></h2>
+
+    <p><span class="t-zh">我們常以為，交通轉型需要一項巨大的工程、一筆龐大的預算，或是一個所有人同時下定的決心。其實不必。它可以很小，小到下個月就能開始。</span>
+    <span class="t-en">We tend to think a transport transition needs a vast project, a vast budget, or everyone making up their minds at once. It doesn't. It can be small — small enough to start next month.</span></p>
+
+    <p><span class="t-zh">從2026年起，每個月選一天，作為這座城市的<strong>「綠色運輸日」</strong>。這一天，公車班次多一點、轉乘便宜一點；幾條街暫時不停車，讓孩子走路上學、讓長輩慢慢過馬路、讓店家把桌椅擺到門口。<em>只有一天。城市照常運轉，隔天一切如常。</em></span>
+    <span class="t-en">Starting in 2026, pick one day each month as the city's <strong>Green Transport Day</strong>. Buses run a little more often and transfers cost a little less; a few streets take a rest from parking so children can walk to school, elders can cross without hurrying, and shops can set tables by the door. <em>Just one day. The city runs as usual, and the next morning everything is as it was.</em></span></p>
+
+    <div class="beat"><span class="t-zh">明年，每個月兩天。<br>後年，三天。<br>每年，只多一天。</span><span class="t-en">Next year, two days a month.<br>The year after, three.<br>Each year, just one more.</span></div>
+
+    <p><span class="t-zh">這就是複利。每一步都小到做得到，卻因為年年累積，在2050年長成今天還難以想像的樣子。到那時，一個月裡有25天，街道優先屬於走路、騎車與搭車的人；私人汽機車的使用可望減少約八成，而它們曾經佔用的空間，可以一塊一塊回到生活裡：變成樹蔭、座椅、通學的路，和鄰居停下來聊天的地方。</span>
+    <span class="t-en">That is compounding. Each step is small enough to do, yet year on year it grows into something hard to picture today. By 2050, on 25 days of every month the street belongs first to people walking, cycling and riding transit; private car and scooter use could fall by roughly four-fifths, and the space they once took can return to daily life piece by piece — as shade, benches, routes to school, and places where neighbours stop to talk.</span></p>
+
+    <p><span class="t-zh">這條路讓出的，是一部分停車與車道的空間；換回來的，是每個人多一種選擇：想走路的人走得安心，想騎車的人騎得自在，需要開車的人，路上的車也少一些。</span>
+    <span class="t-en">What this path gives up is some parking and lane space. What it gives back is one more choice for everyone: those who want to walk can walk safely, those who want to cycle can cycle at ease, and those who need to drive share the road with fewer cars.</span></p>
+
+    <div class="sign"><span class="t-zh">我們想邀請每一位縣市首長、每一個鄉鎮市區：<br>不必一次承諾2050，只要承諾下個月的那一天。</span><span class="t-en">Our invitation to every mayor, magistrate and township:<br>you need not promise 2050 — only one day next month.</span></div>
+  </div>
+</section>
+
+<!-- 02 — Simulator -->
+<section class="section" id="sim">
+  <div class="section-label"><span class="t-zh">02 — Imagine 拉動時間，看一條街慢慢改變</span><span class="t-en">02 — Imagine</span></div>
+  <div class="sim">
+    <div class="sim-head">
+      <h2><span class="t-zh">同一條街，二十五年</span><span class="t-en">One street, twenty-five years</span></h2>
+      <p><span class="t-zh">拖動滑桿或按下播放。街景、月曆、街道斷面與數字會一起往前走：建築沒有變，變的是街道留給誰。</span><span class="t-en">Drag the slider or press play. The street view, the calendar, the cross-section and the numbers move forward together: the buildings stay, what changes is whom the street is for.</span></p>
+    </div>
+
+    <div class="ctrl">
+      <div class="yr" id="yr">2026</div>
+      <div class="dy"><span class="t-zh">每月<b id="dy">1</b>天綠色運輸日</span><span class="t-en"><b id="dyEn">1</b> green day(s) a month</span></div>
+      <input type="range" class="slider" id="slider" min="2026" max="2050" step="1" value="2026" aria-label="年份 Year">
+      <button type="button" class="play" id="play" aria-label="播放 Play"></button>
+    </div>
+
+    <div class="scene" id="scene">
+      <img src="assets/compound/street-2026.jpg" class="on" alt="2026年的台灣街道：車流與路邊停車佔去大半路面（AI生成示意圖）" width="1376" height="768">
+      <img src="assets/compound/street-2034.jpg" alt="2034年的想像：一側停車帶改為加寬人行道、行道樹與自行車道（AI生成示意圖）" width="1376" height="768" loading="lazy">
+      <img src="assets/compound/street-2042.jpg" alt="2042年的想像：兩側都有樹蔭與自行車道，車道收窄（AI生成示意圖）" width="1376" height="768" loading="lazy">
+      <img src="assets/compound/street-2050.jpg" alt="2050年的想像：街道成為生活的地方，公車、步行與單車是主角（AI生成示意圖）" width="1376" height="768" loading="lazy">
+      <div class="stamp" id="stamp">2026</div>
+      <div class="badge"><span class="t-zh">AI生成示意圖，非工程設計圖</span><span class="t-en">AI-generated illustration, not an engineering design</span></div>
+    </div>
+    <div class="stages" id="stages" role="group" aria-label="街景階段 Street stages">
+      <button type="button" data-y="2026" class="on"><span class="sy">2026</span><span class="sd"><span class="t-zh">今天</span><span class="t-en">Today</span></span></button>
+      <button type="button" data-y="2034"><span class="sy">2034</span><span class="sd"><span class="t-zh">每月9天</span><span class="t-en">9 days / month</span></span></button>
+      <button type="button" data-y="2042"><span class="sy">2042</span><span class="sd"><span class="t-zh">每月17天</span><span class="t-en">17 days / month</span></span></button>
+      <button type="button" data-y="2050"><span class="sy">2050</span><span class="sd"><span class="t-zh">每月25天</span><span class="t-en">25 days / month</span></span></button>
+    </div>
+    <div class="cap" id="cap"></div>
+    <div class="note"><span class="t-zh">四張街景由AI依同一張照片生成，建築、街廓與視角維持不變，只想像路面配置與使用方式的改變。它不是任何一條真實街道的設計圖，而是一個邀請：想像你家門口那條路。</span><span class="t-en">The four views were AI-generated from a single image. Buildings, block and viewpoint are held constant; only the street layout and its use are imagined. It is not a design for any real street — it is an invitation to picture the one outside your door.</span></div>
+
+    <div class="panel">
+      <h3><span class="t-zh">這個月，有幾天屬於綠色運輸</span><span class="t-en">How many days this month belong to green transport</span></h3>
+      <div class="sub"><span class="t-zh">左邊是一個月的30格；右邊是25年的階梯，每年只高一格。</span><span class="t-en">Left: the 30 days of a month. Right: the 25-year staircase, one step higher each year.</span></div>
+      <div class="two">
+        <div>
+          <div class="cal" id="cal" aria-hidden="true"></div>
+          <div class="cal-cap" id="calCap"></div>
+        </div>
+        <div>
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <div class="bars-ax"><span>2026</span><span>2038</span><span>2050</span></div>
+          <div class="cal-cap" id="cumCap"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="t-zh">累積起來的改變</span><span class="t-en">What the days add up to</span></h3>
+      <div class="sub"><span class="t-zh">情境推估，非預測。參數與「雙齊零願景」頁的模型相同，全部公開於頁尾。</span><span class="t-en">A scenario, not a forecast. Parameters match the Dual-Zero Vision model and are listed in full below.</span></div>
+      <div class="cards">
+        <div class="card"><div class="l">Shift</div><div class="zh"><span class="t-zh">私人機動運具使用</span><span class="t-en">Private motor vehicle use</span></div><div class="n" id="nShift">−3<small>%</small></div><div class="d" id="dShift"></div></div>
+        <div class="card c2"><div class="l">Green share</div><div class="zh"><span class="t-zh">綠色運輸市佔</span><span class="t-en">Green transport share</span></div><div class="n" id="nGreen">29<small>%</small></div><div class="d" id="dGreen"></div></div>
+        <div class="card c3"><div class="l">Space freed</div><div class="zh"><span class="t-zh">可釋放的停車空間</span><span class="t-en">Parking space that could be freed</span></div><div class="n" id="nSpace">4<small>km²</small></div><div class="d" id="dSpace"></div></div>
+        <div class="card c4"><div class="l">Lives</div><div class="zh"><span class="t-zh">每年可挽回的生命</span><span class="t-en">Lives that could be saved each year</span></div><div class="n" id="nLives">37</div><div class="d" id="dLives"></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="t-zh">一條20公尺寬的街，空間怎麼分</span><span class="t-en">A 20-metre street: who gets the space</span></h3>
+      <div class="sub"><span class="t-zh">概念示意：隨著綠色運輸日增加，路邊停車與車道逐步讓給人行道、行道樹與自行車道。實際配置依各街道條件而定。</span><span class="t-en">Concept sketch: as green days increase, kerbside parking and traffic lanes gradually give way to sidewalks, trees and bike lanes. Real layouts depend on each street.</span></div>
+      <div class="xsec-wrap"><svg class="xsec" id="xsec" viewBox="0 0 1000 330" role="img" aria-label="街道斷面示意圖 Street cross-section"></svg></div>
+      <div class="legend">
+        <span style="--c:#E3D3A8"><span class="t-zh">人行道與樹</span><span class="t-en">Sidewalk &amp; trees</span></span>
+        <span style="--c:#C8D400"><span class="t-zh">自行車道</span><span class="t-en">Bike lane</span></span>
+        <span style="--c:#B9B9B9"><span class="t-zh">路邊停車</span><span class="t-en">Kerbside parking</span></span>
+        <span style="--c:#4A4A4A"><span class="t-zh">車道（含公車）</span><span class="t-en">Traffic lanes (incl. bus)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <details class="assume">
+    <summary><span class="t-zh">⚙ 模型假設（情境推估，非預測：所有參數公開供檢驗）</span><span class="t-en">⚙ Model assumptions (a scenario, not a forecast — all parameters open for review)</span></summary>
+    <div style="margin-top:12px">
+      <span class="t-zh">
+        <b>轉移率</b>：第N年 = 每月N天 ÷ 30.4天，即私人機動運具人日的轉移比例（2035年32.9%、2050年82.2%）。本頁把「每月N天」理解為地方政府推動、市民參與的綠色運輸日；實際轉移取決於當天的服務供給與參與程度，此處採全數轉移的簡化假設。
+        <b>運輸比率基準</b>（交通部111年「民眾日常使用運具狀況調查」）：綠運輸（公共運輸＋步行＋自行車）27.7%，情境下隨轉移率升向70%的2050願景上限。
+        <b>空間</b>：汽車850萬輛 × 18.75 m²（1.5格停車位）、機車1,450萬輛 × 4 m²；使用減少傳導至持有的彈性0.6；大安森林公園 = 0.259 km²。
+        <b>生命</b>：死亡與私人機動運具暴露成正比，傳導係數0.7；不積極作為情境以每年1,600人死亡保守持平計（A1資料分類）。
+        <b>街道斷面</b>為概念示意，寬度配置不來自模型。<b>街景圖</b>為AI生成示意。
+        模型與<a href="vision.html">雙齊零願景</a>頁相同，參數見原始碼，歡迎以不同假設重算。
+      </span>
+      <span class="t-en">
+        <b>Shift rate</b>: year N = N days/month ÷ 30.4 = fraction of private-vehicle person-days shifted (32.9% by 2035, 82.2% by 2050). Here "N days a month" means Green Transport Days led by local government and joined by residents; real shift depends on service and participation — full shift on those days is a simplifying assumption.
+        <b>Mode-share baseline</b> (MOTC 2022 travel survey): green transport (public + walking + cycling) 27.7%, rising with the shift toward a 70% ceiling in 2050.
+        <b>Space</b>: 8.5M cars × 18.75 m² (1.5 parking bays), 14.5M scooters × 4 m²; use-to-ownership elasticity 0.6; Daan Forest Park = 0.259 km².
+        <b>Lives</b>: deaths proportional to private motorized exposure, pass-through 0.7; business-as-usual held flat at 1,600 deaths a year (A1 classification).
+        The <b>cross-section</b> is a concept sketch, not a model output. The <b>street views</b> are AI-generated illustrations.
+        Same model as the <a href="vision.html">Dual-Zero Vision</a> page; parameters are in the source — recalculate with your own.
+      </span>
+    </div>
+  </details>
+</section>
+
+<!-- 03 — For local governments -->
+<section class="section">
+  <div class="section-label"><span class="t-zh">03 — The First Day 第一年的那一天，可以做什麼</span><span class="t-en">03 — The First Day</span></div>
+  <p class="intro"><span class="t-zh">給地方政府：第一年只需要<strong>12天</strong>。不必改建任何一條路，先讓市民在那一天，親身感受街道可以不一樣。</span><span class="t-en">For local governments: year one takes just <strong>12 days</strong>. No street needs rebuilding yet — first let residents feel, for a day, that the street can be different.</span></p>
+  <div class="grid3">
+    <div class="tile"><div class="k">Open a street</div><h3><span class="t-zh">開放一條街</span><span class="t-en">Open one street</span></h3><p><span class="t-zh">選一條商店街或通學道路，這一天暫時不停車、不通過。擺上座椅與盆栽，讓人走在路中央。</span><span class="t-en">Choose a shopping street or a school route and pause parking and through traffic for the day. Add seats and planters; let people walk down the middle.</span></p></div>
+    <div class="tile"><div class="k">Let transit lead</div><h3><span class="t-zh">讓公共運輸當主角</span><span class="t-en">Let public transport lead</span></h3><p><span class="t-zh">這一天公車加密班次、轉乘優惠，公共自行車前30分鐘免費。讓平常不搭車的人，願意試一次。</span><span class="t-en">Run buses more often, discount transfers, make the first 30 minutes of bike-share free. Give people who never ride a reason to try once.</span></p></div>
+    <div class="tile"><div class="k">Measure &amp; share</div><h3><span class="t-zh">量一量，說出來</span><span class="t-en">Measure it, share it</span></h3><p><span class="t-zh">記錄當天的人流、店家營業、噪音與空氣品質，公開給市民。下個月的那一天，就有了依據。</span><span class="t-en">Record footfall, shop takings, noise and air quality on the day and publish them. Next month's day then has evidence behind it.</span></p></div>
+  </div>
+  <div class="ladder">
+    <div class="rung"><div class="bar" style="width:4%"></div><div class="y">2026</div><div class="dd">1<small><span class="t-zh">天／月</span><span class="t-en">day / month</span></small></div><h4><span class="t-zh">一次活動</span><span class="t-en">An event</span></h4><p><span class="t-zh">每月一天的開放街道與優惠，讓人體驗。</span><span class="t-en">A monthly open street and fare offer, so people can try it.</span></p></div>
+    <div class="rung"><div class="bar" style="width:16%"></div><div class="y">2029</div><div class="dd">4<small><span class="t-zh">天／月</span><span class="t-en">days / month</span></small></div><h4><span class="t-zh">每週一天</span><span class="t-en">A weekly rhythm</span></h4><p><span class="t-zh">固定的一天，市民開始安排自己的習慣。</span><span class="t-en">A fixed day each week; residents start planning around it.</span></p></div>
+    <div class="rung"><div class="bar" style="width:32%"></div><div class="y">2033</div><div class="dd">8<small><span class="t-zh">天／月</span><span class="t-en">days / month</span></small></div><h4><span class="t-zh">每個週末</span><span class="t-en">Every weekend</span></h4><p><span class="t-zh">臨時的座椅與盆栽，開始換成真正的人行道與樹。</span><span class="t-en">Temporary seats and planters begin to become real sidewalks and trees.</span></p></div>
+    <div class="rung"><div class="bar" style="width:88%"></div><div class="y">2047</div><div class="dd">22<small><span class="t-zh">天／月</span><span class="t-en">days / month</span></small></div><h4><span class="t-zh">成為日常</span><span class="t-en">Everyday life</span></h4><p><span class="t-zh">每個上班上學的日子。那時它不再是活動，而是城市原本的樣子。</span><span class="t-en">Every working and school day. By then it is no longer an event — it is simply how the city works.</span></p></div>
+  </div>
+</section>
+
+<!-- 04 — For residents -->
+<section class="section">
+  <div class="section-label"><span class="t-zh">04 — Your Part 你可以做的三件事</span><span class="t-en">04 — Your Part</span></div>
+  <div class="grid3">
+    <div class="tile"><div class="k">Yourself</div><h3><span class="t-zh">選一趟路，換一種走法</span><span class="t-en">Pick one trip, travel it differently</span></h3><p><span class="t-zh">這個月挑一天，把一趟平常騎車或開車的路，改成走路、單車或公車。留意沿途哪裡好走、哪裡不好走。</span><span class="t-en">One day this month, take a trip you usually ride or drive and walk, cycle or bus it instead. Notice where it is easy and where it is not.</span></p></div>
+    <div class="tile"><div class="k">Your street</div><h3><span class="t-zh">和鄰居聊聊那條街</span><span class="t-en">Talk about your street</span></h3><p><span class="t-zh">把這一頁傳到社區或家長群組，問一句：「如果我們這條街，每個月也有那一天呢？」</span><span class="t-en">Share this page with your neighbours or parents' group and ask: "What if our street had that one day a month too?"</span></p></div>
+    <div class="tile"><div class="k">Your city</div><h3><span class="t-zh">邀請你的城市開始</span><span class="t-en">Invite your city to begin</span></h3><p><span class="t-zh">寫一封信或留言給縣市首長與民意代表，不必要求2050，只邀請他們從每月一天開始。</span><span class="t-en">Write to your mayor and councillors. No need to demand 2050 — just invite them to start with one day a month.</span></p></div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2><span class="t-zh">最難的不是第25年，<br>是<span class="u">第一個月的那一天</span>。</span><span class="t-en">The hard part is not year 25.<br>It is <span class="u">that first day, in the first month</span>.</span></h2>
+  <p><span class="t-zh">而那一天，每一座城市都有機會做到。</span><span class="t-en">And that day is within reach of every city.</span></p>
+  <div class="links">
+    <a class="solid" href="#sim"><span class="t-zh">再看一次那條街</span><span class="t-en">See the street again</span></a>
+    <a href="vision.html"><span class="t-zh">雙齊零願景與五大訴求</span><span class="t-en">Dual-Zero Vision &amp; Five Demands</span></a>
+    <a href="city.html"><span class="t-zh">看你的縣市</span><span class="t-en">See your county</span></a>
+  </div>
+</section>
+
+</div>
+
+<div class="foot">Taiwan Mobility Atlas · The Compound Effect of Transition<br>Vision Zero Taiwan 還路於民 × TCAN · Designed by 吳昀慶</div>
+
+<script>
+window.__LANG = (function(){ try { return localStorage.getItem('lang') || 'zh'; } catch(e){ return 'zh'; } })();
+function setLang(l) {
+  window.__LANG = l;
+  document.body.classList.toggle('lang-en', l === 'en');
+  document.documentElement.lang = l === 'en' ? 'en' : 'zh-TW';
+  try { localStorage.setItem('lang', l); } catch(e) {}
+  document.querySelectorAll('#langToggle .lt-opt').forEach(function (o) { o.classList.toggle('active', o.dataset.lang === l); });
+  if (window.__rerender) window.__rerender();
+}
+document.querySelectorAll('#langToggle .lt-opt').forEach(function (o) { o.addEventListener('click', function () { setLang(o.dataset.lang); }); });
+</script>
+<script>
+/* ── Compound model: same parameters as vision.html ── */
+(function () {
+  const CF = {
+    GREEN_S0: 0.28, GREEN_CEIL: 0.70, DAYS: 30.4,
+    CARS: 8.5e6, MOTOS: 14.5e6, CAR_M2: 18.75, MOTO_M2: 4, ELASTICITY: 0.6,
+    DEATH_PASS: 0.7, BAU_DEATHS: 1600, DAAN_KM2: 0.259,
+  };
+  const isEn = () => document.body.classList.contains('lang-en');
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v) => Math.round(v).toLocaleString('en-US');
+
+  function model(year) {
+    const N = year - 2025;
+    const shift = Math.min(N / CF.DAYS, 1);
+    const green = CF.GREEN_S0 + (CF.GREEN_CEIL - CF.GREEN_S0) * shift;
+    const space = (CF.CARS * CF.CAR_M2 + CF.MOTOS * CF.MOTO_M2) * shift * CF.ELASTICITY / 1e6;
+    const livesYr = CF.BAU_DEATHS * shift * CF.DEATH_PASS;
+    const cumDays = 12 * N * (N + 1) / 2;
+    return { N, shift, green, space, parks: space / CF.DAAN_KM2, livesYr, cumDays };
+  }
+
+  /* hero staircase + bars + calendar scaffolding */
+  const hero = $('heroSteps'), bars = $('bars'), cal = $('cal');
+  for (let i = 1; i <= 25; i++) {
+    const a = document.createElement('i'); a.style.height = (i / 25 * 100) + '%'; a.style.opacity = 0.35 + 0.65 * i / 25; hero.appendChild(a);
+    const b = document.createElement('i'); b.style.height = (i / 25 * 100) + '%'; bars.appendChild(b);
+  }
+  for (let i = 0; i < 30; i++) cal.appendChild(document.createElement('i'));
+
+  const STAGES = [
+    { y: 2026, zh: '今天：車流與路邊停車佔去大半街道，行人貼著路邊走，騎樓前排滿機車。', en: 'Today: traffic and kerbside parking take most of the street. People walk along its edge, and scooters line the arcades.' },
+    { y: 2034, zh: '第9年，每月9天：一側的停車帶變成加寬的人行道與新種的樹，自行車有了自己的道，公車開始比較好等。', en: 'Year 9, nine days a month: one parking strip has become a wider sidewalk with young trees, bikes have their own lane, and the bus is easier to wait for.' },
+    { y: 2042, zh: '第17年，每月17天：兩側都有樹蔭，車道收窄，過馬路的距離變短。孩子自己走路上學，長輩有地方坐下來。', en: 'Year 17, seventeen days a month: shade on both sides, narrower lanes, a shorter crossing. Children walk to school on their own and elders have somewhere to sit.' },
+    { y: 2050, zh: '第25年，每月25天：街道成為生活的地方。公車、步行與單車是主角，樹已經長大，店家的桌椅擺到了門口。', en: 'Year 25, twenty-five days a month: the street is a place to live. Buses, walking and cycling lead, the trees have grown, and shop tables have moved out to the door.' },
+  ];
+  const stageOf = (y) => y <= 2029 ? 0 : y <= 2037 ? 1 : y <= 2045 ? 2 : 3;
+
+  /* cross-section (concept sketch) */
+  function xsec(t) {
+    const lerp = (a, b) => a + (b - a) * t;
+    const W = { sw: lerp(1.5, 4.5), bike: lerp(0, 2), park: lerp(2.5, 0) };
+    const cars = 20 - 2 * (W.sw + W.bike + W.park);
+    const PX = 44, X0 = 60, GY = 236, GH = 26;
+    const en = isEn();
+    let s = '';
+    // sky + buildings
+    s += '<rect x="0" y="0" width="1000" height="' + GY + '" fill="#FBF7EC"/>';
+    const bld = (x) => {
+      let b = '<rect x="' + x + '" y="46" width="60" height="' + (GY - 46) + '" fill="#D9CFBA"/>';
+      for (let r = 0; r < 4; r++) b += '<rect x="' + (x + 12) + '" y="' + (60 + r * 40) + '" width="14" height="20" fill="#FBF7EC"/><rect x="' + (x + 34) + '" y="' + (60 + r * 40) + '" width="14" height="20" fill="#FBF7EC"/>';
+      return b;
+    };
+    s += bld(0) + bld(940);
+    const strips = [
+      ['sw', W.sw, '#E3D3A8'], ['bike', W.bike, '#C8D400'], ['park', W.park, '#B9B9B9'],
+      ['cars', cars, '#4A4A4A'],
+      ['park', W.park, '#B9B9B9'], ['bike', W.bike, '#C8D400'], ['sw', W.sw, '#E3D3A8'],
+    ];
+    const NAME = { sw: en ? 'Sidewalk' : '人行道', bike: en ? 'Bike' : '自行車', park: en ? 'Parking' : '停車', cars: en ? 'Traffic' : '車道' };
+    const person = (x, c, h) => '<circle cx="' + x + '" cy="' + (GY - h) + '" r="' + (h * 0.16) + '" fill="' + c + '"/><rect x="' + (x - h * 0.13) + '" y="' + (GY - h * 0.82) + '" width="' + (h * 0.26) + '" height="' + (h * 0.82) + '" rx="' + (h * 0.1) + '" fill="' + c + '"/>';
+    const tree = (x, g) => '<rect x="' + (x - 3) + '" y="' + (GY - 30 - 50 * g) + '" width="6" height="' + (30 + 50 * g) + '" fill="#8A6B45"/><circle cx="' + x + '" cy="' + (GY - 34 - 58 * g) + '" r="' + (12 + 34 * g) + '" fill="#5E8C3A" opacity="0.92"/><circle cx="' + (x + 10 + 12 * g) + '" cy="' + (GY - 28 - 48 * g) + '" r="' + (8 + 22 * g) + '" fill="#79A84B" opacity="0.9"/>';
+    const car = (x, c) => '<rect x="' + (x - 26) + '" y="' + (GY - 26) + '" width="52" height="20" rx="5" fill="' + c + '"/><rect x="' + (x - 18) + '" y="' + (GY - 42) + '" width="36" height="18" rx="6" fill="' + c + '"/><circle cx="' + (x - 15) + '" cy="' + (GY - 5) + '" r="6" fill="#1A1A1A"/><circle cx="' + (x + 15) + '" cy="' + (GY - 5) + '" r="6" fill="#1A1A1A"/>';
+    const bus = (x) => '<rect x="' + (x - 34) + '" y="' + (GY - 78) + '" width="68" height="72" rx="6" fill="#A8B200"/><rect x="' + (x - 27) + '" y="' + (GY - 70) + '" width="54" height="26" rx="3" fill="#FBF7EC"/><circle cx="' + (x - 20) + '" cy="' + (GY - 5) + '" r="6" fill="#1A1A1A"/><circle cx="' + (x + 20) + '" cy="' + (GY - 5) + '" r="6" fill="#1A1A1A"/>';
+    const bikeIcon = (x) => '<circle cx="' + (x - 9) + '" cy="' + (GY - 8) + '" r="8" fill="none" stroke="#1A1A1A" stroke-width="2.5"/><circle cx="' + (x + 9) + '" cy="' + (GY - 8) + '" r="8" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>' + person(x, '#1A1A1A', 40);
+    let x = X0, side = 0;
+    strips.forEach(function (st) {
+      const k = st[0], w = st[1] * PX;
+      if (w < 0.5) { if (k === 'cars') side = 1; return; }
+      s += '<rect x="' + x + '" y="' + GY + '" width="' + w + '" height="' + GH + '" fill="' + st[2] + '"/>';
+      const cx = x + w / 2;
+      if (k === 'sw') {
+        if (t > 0.08) s += tree(side ? x + w * 0.3 : x + w * 0.7, Math.min(1, t * 1.05));
+        const n = 1 + Math.round(t * 2), cols = ['#D94F3D', '#3A7CC3', '#E8A825'];
+        for (let i = 0; i < n; i++) { const px = side ? x + w * (0.62 + 0.16 * i) : x + w * (0.38 - 0.16 * i); if (px > x + 6 && px < x + w - 6) s += person(px, cols[i % 3], i === 1 ? 26 : 38); }
+      }
+      if (k === 'bike' && w > 44) s += bikeIcon(cx);
+      if (k === 'park' && w > 70) s += car(cx, '#8E8E8E');
+      if (k === 'cars') {
+        const lanes = Math.max(2, Math.round(st[1] / 3.1)), lw = w / lanes;
+        for (let i = 0; i < lanes; i++) {
+          const lx = x + lw * (i + 0.5);
+          if (i > 0) s += '<line x1="' + (x + lw * i) + '" y1="' + (GY + 4) + '" x2="' + (x + lw * i) + '" y2="' + (GY + GH - 4) + '" stroke="#FBF7EC" stroke-width="2" stroke-dasharray="5 5"/>';
+          const isBus = t > 0.3 && (i === 0 || (t > 0.8 && i === lanes - 1));
+          s += isBus ? bus(lx) : car(lx, '#6B6B6B');
+        }
+        side = 1;
+      }
+      if (w > 46) {
+        const dark = k === 'cars';
+        s += '<text x="' + cx + '" y="' + (GY + GH + 20) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A" font-family="Noto Sans TC, sans-serif">' + NAME[k] + '</text>';
+        s += '<text x="' + cx + '" y="' + (GY + GH + 38) + '" text-anchor="middle" font-size="12" fill="#6B6B6B" font-family="Space Grotesk, sans-serif">' + st[1].toFixed(1) + ' m</text>';
+        void dark;
+      }
+      x += w;
+    });
+    const peopleShare = Math.round(2 * (W.sw + W.bike) / 20 * 100);
+    s += '<text x="0" y="28" text-anchor="start" font-size="14" font-weight="700" fill="#1A1A1A" font-family="Noto Sans TC, sans-serif">' + (en ? 'Space for walking &amp; cycling: ' : '留給走路與騎車的空間：') + peopleShare + '%</text>';
+    $('xsec').innerHTML = s;
+  }
+
+  let lastN = 0;
+  function render(year) {
+    const m = model(year), en = isEn();
+    $('yr').textContent = year; $('stamp').textContent = year;
+    $('dy').textContent = m.N; $('dyEn').textContent = m.N;
+    $('slider').setAttribute('aria-valuetext', year + (en ? ', ' + m.N + ' green days a month' : '年，每月' + m.N + '天綠色運輸日'));
+
+    const si = stageOf(year);
+    document.querySelectorAll('#scene img').forEach(function (im, i) { im.classList.toggle('on', i === si); });
+    document.querySelectorAll('#stages button').forEach(function (b, i) { b.classList.toggle('on', i === si); });
+    $('cap').textContent = en ? STAGES[si].en : STAGES[si].zh;
+
+    cal.querySelectorAll('i').forEach(function (c, i) { c.classList.toggle('g', i < m.N); c.classList.toggle('new', i === m.N - 1 && m.N > lastN); });
+    lastN = m.N;
+    bars.querySelectorAll('i').forEach(function (b, i) { b.classList.toggle('on', i < m.N - 1); b.classList.toggle('cur', i === m.N - 1); });
+    $('calCap').innerHTML = en
+      ? '<b>' + m.N + '</b> of 30 days — <b>' + (30 - m.N) + '</b> days unchanged'
+      : '30天裡的<b>' + m.N + '</b>天；其餘<b>' + (30 - m.N) + '</b>天照舊';
+    $('cumCap').innerHTML = en
+      ? 'Since 2026 the city has held <b>' + fmt(m.cumDays) + '</b> green days in total'
+      : '從2026年累積到這一年，城市一共過了<b>' + fmt(m.cumDays) + '</b>個綠色運輸日';
+
+    const pct = Math.round(m.shift * 100);
+    $('nShift').innerHTML = '−' + pct + '<small>%</small>';
+    $('dShift').innerHTML = en ? 'Share of private car and scooter days shifted: <b>' + m.N + ' ÷ 30.4</b>' : '私人汽機車人日的轉移比例：<b>' + m.N + ' ÷ 30.4</b>';
+    $('nGreen').innerHTML = Math.round(m.green * 100) + '<small>%</small>';
+    $('dGreen').innerHTML = en ? 'Walking, cycling and public transport, up from <b>28%</b> today' : '步行、自行車與公共運輸，現況<b>28%</b>';
+    $('nSpace').innerHTML = (m.space < 10 ? m.space.toFixed(1) : fmt(m.space)) + '<small>km²</small>';
+    $('dSpace').innerHTML = en ? 'About <b>' + fmt(m.parks) + '</b> Daan Forest Parks nationwide' : '全國約等於<b>' + fmt(m.parks) + '</b>座大安森林公園';
+    $('nLives').innerHTML = fmt(m.livesYr);
+    $('dLives').innerHTML = en ? 'Compared with <b>1,600</b> deaths a year if nothing changes' : '相較於不改變時每年約<b>1,600</b>人死亡';
+
+    xsec(Math.min(1, m.shift / (25 / CF.DAYS)));
+  }
+
+  const sl = $('slider'), play = $('play');
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  let timer = null;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } play.classList.remove('playing'); play.innerHTML = ICON_PLAY; }
+  play.innerHTML = ICON_PLAY;
+  sl.addEventListener('input', function () { stop(); render(+sl.value); });
+  play.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (+sl.value >= 2050) { sl.value = 2026; render(2026); }
+    play.classList.add('playing'); play.innerHTML = ICON_PAUSE;
+    timer = setInterval(function () { const v = +sl.value + 1; sl.value = v; render(v); if (v >= 2050) stop(); }, 900);
+  });
+  document.querySelectorAll('#stages button').forEach(function (b) {
+    b.addEventListener('click', function () { stop(); sl.value = b.dataset.y; render(+b.dataset.y); });
+  });
+
+  window.__rerender = function () { render(+sl.value); };
+  setLang(window.__LANG);
+})();
+</script>
+</body>
+</html>
