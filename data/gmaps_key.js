@@ -8,6 +8,7 @@
 // Google Cloud Console → Credentials:
 //   1. Application restrictions → Websites:
 //        https://yunching0513.github.io/*    (production)
+//        https://visionzerotaiwan.github.io/*  (Vision Zero Taiwan mirror)
 //        http://localhost:8848/*             (local preview)
 //   2. API restrictions → restrict to "Maps JavaScript API".
 window.GMAPS_KEY = 'AIzaSyCyAbVt-K4KaACv88ZBPwatGYpEJ_j2-lk';

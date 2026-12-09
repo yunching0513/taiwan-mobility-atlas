@@ -350,6 +350,7 @@ body.lang-en .t-en { display: inline; }
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data/carto_key.js"></script>
 <script>
 window.__LANG = (function(){ try { return localStorage.getItem('lang') || 'zh'; } catch(e){ return 'zh'; } })();
 function setLang(l) {
@@ -383,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const map = L.map('eaMap', { scrollWheelZoom: false, attributionControl: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_nolabels'), {
     attribution: '© OpenStreetMap · © CARTO',
     subdomains: 'abcd', maxZoom: 12,
   }).addTo(map);

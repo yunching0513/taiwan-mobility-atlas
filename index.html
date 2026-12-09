@@ -1656,6 +1656,7 @@ body.lang-en .t-en-b { display: block; }
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data/carto_key.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="data/cities.js"></script>
 <script src="data/townships_en.js"></script>
@@ -2194,11 +2195,11 @@ document.addEventListener('DOMContentLoaded', () => {
     minZoom: 6, maxZoom: 14,
     attributionControl: true,
   });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_nolabels'), {
     attribution: '&copy; OpenStreetMap &copy; CARTO',
     subdomains: 'abcd', maxZoom: 19,
   }).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_only_labels'), {
     subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
   }).addTo(map);
 
@@ -2392,10 +2393,10 @@ document.addEventListener('DOMContentLoaded', () => {
     center: [23.7, 121.0], zoom: 7, minZoom: 6, maxZoom: 12,
     zoomControl: true, scrollWheelZoom: true, attributionControl: true,
   });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_nolabels'), {
     attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
   }).addTo(countyMap);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_only_labels'), {
     subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
   }).addTo(countyMap);
 
@@ -2581,10 +2582,10 @@ document.addEventListener('DOMContentLoaded', () => {
     zoomControl: true, scrollWheelZoom: true, preferCanvas: true,
     attributionControl: true,
   });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_nolabels'), {
     attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
   }).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(cartoTiles('light_only_labels'), {
     subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
   }).addTo(map);
 

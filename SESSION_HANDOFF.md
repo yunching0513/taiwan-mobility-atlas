@@ -55,3 +55,8 @@
 - Batch 5–7（moto.html）：套用溫和化原則逐段修訂；批7價值論述最敏感，改寫前先列清單給使用者確認。注意moto.html有文案寫在JS字串內（如heroCap），標點與破折號尚未處理。
 - Batch 9提醒：international.html第235行「差異不在地理、不在文化，而在基礎設施投資與制度選擇」與首頁§12同一論點，屆時比照處理。
 - D項實作派工（回本機Claude Code）：D2行動區塊→Codex；D1-2換算器→Antigravity起稿＋Codex整合；驗收回Claude。
+
+## 地圖金鑰（2026-12-09）
+- **CARTO底圖**：自2026-09-25起圖磚必須帶`?key=`。四個地圖頁（index、city、international、sidewalk）改由`data/carto_key.js`的`cartoTiles(style)`產生圖磚網址。`window.CARTO_KEY`目前留空，自動退回OpenStreetMap標準圖磚；填入金鑰後即恢復CARTO樣式。金鑰到carto.com/basemaps/apikey申請，並在Basemaps dashboard限制host為yunching0513.github.io、visionzerotaiwan.github.io、localhost。
+- **Google Maps金鑰**（`data/gmaps_key.js`）：要讓VZT網域可用，需在Google Cloud Console的Credentials把`https://visionzerotaiwan.github.io/*`加入Website restrictions。程式不需改。
+- **同步VZT repo**：`Visionzerotaiwan/taiwan-mobility-atlas`與本repo已分岔（VZT另有合併紀錄），需以合併方式同步（GitHub「Sync fork」或另開session處理）。

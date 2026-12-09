@@ -2051,6 +2051,7 @@ body.lang-en #hdrTitleZh { display: none; }
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data/carto_key.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="data/cities.js"></script>
 <script src="data/townships_en.js"></script>
@@ -2352,15 +2353,15 @@ function __main() {
   // --- Base-map registry (switchable) ---
   const baseLayers = {
     minimal: [
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+      L.tileLayer(cartoTiles('light_nolabels'), {
         attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
       }),
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+      L.tileLayer(cartoTiles('light_only_labels'), {
         subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
       }),
     ],
     roads: [
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      L.tileLayer(cartoTiles('rastertiles/voyager'), {
         attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
       }),
     ],
@@ -2368,7 +2369,7 @@ function __main() {
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri', maxZoom: 19,
       }),
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
+      L.tileLayer(cartoTiles('rastertiles/voyager_only_labels'), {
         subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
       }),
     ],
