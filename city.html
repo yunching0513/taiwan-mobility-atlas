@@ -2391,7 +2391,7 @@ function __main() {
         attribution: 'Tiles &copy; Esri', maxZoom: 19,
       }),
       L.tileLayer(cartoTiles('rastertiles/voyager_only_labels'), {
-        subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
+        attribution: basemapAttribution('rastertiles/voyager_only_labels'), subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
       }),
     ],
   };
