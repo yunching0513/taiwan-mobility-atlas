@@ -2375,7 +2375,7 @@ function __main() {
   const baseLayers = {
     minimal: [
       L.tileLayer(cartoTiles('light_nolabels'), {
-        attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
+        attribution: basemapAttribution('light_nolabels'), subdomains: 'abcd', maxZoom: 19,
       }),
       L.tileLayer(cartoTiles('light_only_labels'), {
         subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
@@ -2383,7 +2383,7 @@ function __main() {
     ],
     roads: [
       L.tileLayer(cartoTiles('rastertiles/voyager'), {
-        attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
+        attribution: basemapAttribution('rastertiles/voyager'), subdomains: 'abcd', maxZoom: 19,
       }),
     ],
     satellite: [

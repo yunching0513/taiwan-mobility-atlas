@@ -757,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
     attributionControl: true,
   });
   L.tileLayer(cartoTiles('light_nolabels'), {
-    attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
+    attribution: basemapAttribution('light_nolabels'), subdomains: 'abcd', maxZoom: 19,
   }).addTo(map);
   L.tileLayer(cartoTiles('light_only_labels'), {
     subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',
@@ -937,7 +937,7 @@ document.addEventListener('DOMContentLoaded', () => {
     attributionControl: true,
   });
   L.tileLayer(cartoTiles('light_nolabels'), {
-    attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19,
+    attribution: basemapAttribution('light_nolabels'), subdomains: 'abcd', maxZoom: 19,
   }).addTo(segMap);
   L.tileLayer(cartoTiles('light_only_labels'), {
     subdomains: 'abcd', maxZoom: 19, pane: 'shadowPane',

@@ -393,8 +393,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const map = L.map('eaMap', { scrollWheelZoom: false, attributionControl: true });
-  L.tileLayer(cartoTiles('light_nolabels'), {
-    attribution: '© OpenStreetMap · © CARTO',
+  L.tileLayer(cartoTiles('light_nolabels', 'world'), {
+    attribution: basemapAttribution('light_nolabels', 'world'),
     subdomains: 'abcd', maxZoom: 12,
   }).addTo(map);
   map.fitBounds(BOUNDS.all);
